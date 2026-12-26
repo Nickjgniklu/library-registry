@@ -118,6 +118,7 @@ jobs:
         with:
           path: ${{ steps.configuration.outputs.path }}/${{ steps.configuration.outputs.filename }}
           name: ${{ steps.configuration.outputs.artifact }}
+          retention-days: 7
 
   parse:
     needs:
@@ -385,6 +386,7 @@ jobs:
           if-no-files-found: error
           path: ${{ env.FAIL_FLAG_PATH }}
           name: ${{ env.CHECK_SUBMISSIONS_FAIL_FLAG_ARTIFACT }}
+          retention-days: 7
 
   check-submissions-result:
     needs: check-submissions
